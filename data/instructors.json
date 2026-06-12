@@ -1,0 +1,86 @@
+[
+    {
+        "id": 1,
+        "name": "Dr. Ahmed Hassan",
+        "title": "Full-Stack Developer & Computer Science Professor",
+        "avatar": "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=400&auto=format&fit=crop",
+        "bio": "PhD in Computer Science with 15+ years of industry experience. Former senior engineer at Google and Microsoft. Passionate about making coding accessible to everyone.",
+        "rating": 4.8,
+        "students": 105000,
+        "courses": 8,
+        "reviews": 28750,
+        "specialties": ["Web Development", "Mobile Development", "Software Architecture"]
+    },
+    {
+        "id": 2,
+        "name": "Sarah Williams",
+        "title": "AI Research Scientist & Data Science Lead",
+        "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400&auto=format&fit=crop",
+        "bio": "MIT graduate and former ML researcher at DeepMind. Published 30+ papers in top AI conferences. Specializes in deep learning, NLP, and computer vision.",
+        "rating": 4.9,
+        "students": 67000,
+        "courses": 5,
+        "reviews": 15400,
+        "specialties": ["Machine Learning", "Deep Learning", "NLP", "Computer Vision"]
+    },
+    {
+        "id": 3,
+        "name": "Michael Chen",
+        "title": "Creative Director & Design Lead at Spotify",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop",
+        "bio": "Design leader with 12 years of experience in tech. Worked with top startups and Fortune 500 companies. Expert in design systems and user-centered design.",
+        "rating": 4.7,
+        "students": 78000,
+        "courses": 6,
+        "reviews": 19800,
+        "specialties": ["UI/UX Design", "Figma", "Design Systems", "Motion Design"]
+    },
+    {
+        "id": 4,
+        "name": "James Rodriguez",
+        "title": "Cloud Architect & DevOps Consultant (AWS Hero)",
+        "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=400&auto=format&fit=crop",
+        "bio": "AWS Community Hero with 20+ certifications. Helped enterprises migrate 500+ workloads to the cloud. Expert in security, architecture, and DevOps.",
+        "rating": 4.6,
+        "students": 49000,
+        "courses": 4,
+        "reviews": 11200,
+        "specialties": ["AWS", "Cloud Architecture", "DevOps", "Cybersecurity"]
+    },
+    {
+        "id": 5,
+        "name": "Lisa Thompson",
+        "title": "Digital Marketing Director & Growth Strategist",
+        "avatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=400&auto=format&fit=crop",
+        "bio": "Digital marketing expert with 10+ years driving growth for SaaS companies. Managed $50M+ in ad spend across Google, Meta, and LinkedIn.",
+        "rating": 4.5,
+        "students": 89000,
+        "courses": 3,
+        "reviews": 22400,
+        "specialties": ["SEO", "Google Ads", "Social Media", "Content Strategy"]
+    },
+    {
+        "id": 6,
+        "name": "Dr. Robert Kim",
+        "title": "Harvard Business School Professor & Consultant",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=400&auto=format&fit=crop",
+        "bio": "MBA from Harvard, PhD in Economics. Advised Fortune 500 companies on strategy and operations. Author of 3 bestselling business books.",
+        "rating": 4.4,
+        "students": 115000,
+        "courses": 7,
+        "reviews": 31200,
+        "specialties": ["Business Strategy", "Leadership", "Finance", "Operations"]
+    },
+    {
+        "id": 7,
+        "name": "Emma Watson-Smith",
+        "title": "Cambridge Linguist & Communication Coach",
+        "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=400&auto=format&fit=crop",
+        "bio": "Applied Linguistics MA from Cambridge. Trained 10,000+ professionals across 50 countries. Specializes in business English and cross-cultural communication.",
+        "rating": 4.6,
+        "students": 135000,
+        "courses": 4,
+        "reviews": 35400,
+        "specialties": ["Business English", "Communication", "Public Speaking", "Cross-Cultural"]
+    }
+]

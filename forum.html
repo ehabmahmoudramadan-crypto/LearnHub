@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Forum - LearnHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1', 'primary-dark': '#4f46e5', 'primary-light': '#a5b4fc',
+                        secondary: '#06b6d4', dark: '#0f172a', 'dark-card': '#1e293b', 'dark-border': '#334155',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="toast-container"></div>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                <div class="navbar-brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <span>LearnHub</span>
+            </a>
+            <div class="navbar-links">
+                <a href="index.html">Home</a>
+                <a href="courses.html">Courses</a>
+                <a href="forum.html" class="active">Community</a>
+                <a href="dashboard.html">Dashboard</a>
+            </div>
+            <div class="navbar-actions">
+                <a href="login.html" class="btn btn-primary btn-sm js-login-btn"><i class="fa-solid fa-right-to-bracket"></i> Sign In</a>
+                <div class="navbar-user js-user-menu" style="display:none;">
+                    <img src="" alt="" class="navbar-user-avatar js-user-avatar">
+                    <span class="navbar-user-name js-user-name"></span>
+                    <div class="user-dropdown js-user-dropdown">
+                        <a href="dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+                        <a href="#" class="js-logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</a>
+                    </div>
+                </div>
+                <button class="navbar-toggle js-nav-toggle"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a><span class="separator">/</span>
+                <span>Community Forum</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h1>Community Forum</h1>
+                    <p>Connect with fellow learners, ask questions, and share knowledge</p>
+                </div>
+                <button class="btn btn-primary" onclick="showNewPost()"><i class="fa-solid fa-plus"></i> New Discussion</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section pt-0">
+        <div class="container">
+            <div class="card p-5 mb-6">
+                <div class="flex flex-wrap items-center gap-4">
+                    <div class="flex-1 min-w-[200px]">
+                        <input type="text" id="forum-search" class="form-input" placeholder="Search discussions...">
+                    </div>
+                    <div class="w-[180px]">
+                        <select id="forum-category" class="form-select">
+                            <option value="">All Categories</option>
+                            <option value="programming">Programming</option>
+                            <option value="data-science">Data Science</option>
+                            <option value="design">Design</option>
+                            <option value="cloud">Cloud & DevOps</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="business">Business</option>
+                            <option value="languages">Languages</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="forum-posts">
+                <!-- Loaded by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- New Post Modal -->
+    <div id="new-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-dark-card border border-dark-border w-full max-w-lg rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold">Start a Discussion</h3>
+                <button onclick="closeNewPost()" class="text-gray-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="new-post-form" class="space-y-4">
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" id="post-title" class="form-input" placeholder="What's on your mind?" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select id="post-category" class="form-select">
+                        <option value="programming">Programming</option>
+                        <option value="data-science">Data Science</option>
+                        <option value="design">Design</option>
+                        <option value="cloud">Cloud & DevOps</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="business">Business</option>
+                        <option value="languages">Languages</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Content</label>
+                    <textarea id="post-content" class="form-textarea" placeholder="Share your thoughts, questions, or insights..." required></textarea>
+                </div>
+                <div class="flex gap-3">
+                    <button type="button" onclick="closeNewPost()" class="btn btn-secondary flex-1">Cancel</button>
+                    <button type="submit" class="btn btn-primary flex-1"><i class="fa-solid fa-paper-plane"></i> Post</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand"><i class="fa-solid fa-graduation-cap text-primary"></i> <span>LearnHub</span></div>
+                    <p class="footer-desc">Modern educational platform dedicated to providing high-quality, accessible education to learners worldwide.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="courses.html">Browse Courses</a>
+                        <a href="forum.html">Community Forum</a>
+                        <a href="dashboard.html">My Dashboard</a>
+                        <a href="#">Become an Instructor</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <div class="footer-links">
+                        <a href="#">Help Center</a>
+                        <a href="#">FAQs</a>
+                        <a href="#">Contact Us</a>
+                        <a href="#">Report Issue</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Legal</h4>
+                    <div class="footer-links">
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Cookie Policy</a>
+                        <a href="#">Refund Policy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 LearnHub. All rights reserved.</span>
+                <span>Made with <i class="fa-solid fa-heart text-danger"></i> for learners</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/data.js"></script>
+    <script>
+    async function loadForum() {
+        await DataLoader.loadAll();
+        renderForum(DataLoader.forumPosts);
+    }
+
+    function renderForum(posts) {
+        const container = document.getElementById('forum-posts');
+        if (!container) return;
+
+        const categories = {
+            'programming': 'Programming', 'data-science': 'Data Science', 'design': 'Design',
+            'cloud': 'Cloud & DevOps', 'marketing': 'Marketing', 'business': 'Business', 'languages': 'Languages'
+        };
+
+        container.innerHTML = posts.map(post => `
+            <div class="card p-6 mb-4 stagger-entry ${post.pinned ? 'border-primary/30' : ''}">
+                <div class="flex items-start gap-4">
+                    <img src="${post.avatar}" alt="${post.author}" class="w-12 h-12 rounded-full object-cover flex-shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 mb-1">
+                            ${post.pinned ? '<span class="badge badge-accent text-[10px]"><i class="fa-solid fa-thumbtack"></i> Pinned</span>' : ''}
+                            <span class="badge badge-primary text-[10px]">${categories[post.category] || post.category}</span>
+                        </div>
+                        <h3 class="font-bold text-base mb-1 hover:text-primary-light cursor-pointer">${post.title}</h3>
+                        <p class="text-sm text-gray-400 mb-3 line-clamp-2">${post.content}</p>
+                        <div class="flex flex-wrap items-center gap-4 text-xs text-gray-500">
+                            <span class="font-semibold text-gray-300">${post.author}</span>
+                            <span>${post.created_at}</span>
+                            <span class="flex items-center gap-1"><i class="fa-regular fa-message"></i> ${post.replies} replies</span>
+                            <span class="flex items-center gap-1"><i class="fa-regular fa-heart"></i> ${post.likes}</span>
+                            <span class="text-gray-600">Active ${post.last_activity}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function showNewPost() {
+        if (!Auth.isLoggedIn()) {
+            App.showToast('Please sign in to create a post', 'info');
+            return;
+        }
+        document.getElementById('new-post-modal').classList.remove('hidden');
+    }
+
+    function closeNewPost() {
+        document.getElementById('new-post-modal').classList.add('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        loadForum();
+
+        document.getElementById('forum-search')?.addEventListener('input', function() {
+            const search = this.value.toLowerCase();
+            const filtered = DataLoader.forumPosts.filter(p =>
+                p.title.toLowerCase().includes(search) || p.content.toLowerCase().includes(search)
+            );
+            renderForum(filtered);
+        });
+
+        document.getElementById('forum-category')?.addEventListener('change', function() {
+            const cat = this.value;
+            const filtered = cat ? DataLoader.forumPosts.filter(p => p.category === cat) : DataLoader.forumPosts;
+            renderForum(filtered);
+        });
+
+        document.getElementById('new-post-form')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const title = document.getElementById('post-title').value;
+            const category = document.getElementById('post-category').value;
+            const content = document.getElementById('post-content').value;
+            App.showToast('Discussion posted successfully!', 'success');
+            closeNewPost();
+            this.reset();
+        });
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - LearnHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1', 'primary-dark': '#4f46e5', 'primary-light': '#a5b4fc',
+                        secondary: '#06b6d4', dark: '#0f172a', 'dark-card': '#1e293b', 'dark-border': '#334155',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                <div class="navbar-brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <span>LearnHub</span>
+            </a>
+            <div class="navbar-links">
+                <a href="index.html">Home</a>
+                <a href="courses.html">Courses</a>
+                <a href="forum.html">Community</a>
+                <a href="dashboard.html" class="active">Dashboard</a>
+            </div>
+            <div class="navbar-actions">
+                <a href="login.html" class="btn btn-primary btn-sm js-login-btn"><i class="fa-solid fa-right-to-bracket"></i> Sign In</a>
+                <div class="navbar-user js-user-menu" style="display:none;">
+                    <img src="" alt="" class="navbar-user-avatar js-user-avatar">
+                    <span class="navbar-user-name js-user-name"></span>
+                    <div class="user-dropdown js-user-dropdown">
+                        <a href="dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+                        <a href="dashboard.html?tab=my-courses"><i class="fa-solid fa-book"></i> My Courses</a>
+                        <a href="dashboard.html?tab=progress"><i class="fa-solid fa-chart-simple"></i> Progress</a>
+                        <div class="divider"></div>
+                        <a href="#" class="js-logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</a>
+                    </div>
+                </div>
+                <button class="navbar-toggle js-nav-toggle"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="dashboard-root" class="container py-8"></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/data.js"></script>
+    <script>
+    async function loadDashboard() {
+        await DataLoader.loadAll();
+        const user = Auth.getCurrentUser();
+        const root = document.getElementById('dashboard-root');
+        const params = new URLSearchParams(window.location.search);
+        const activeTab = params.get('tab') || 'overview';
+
+        if (!user) {
+            root.innerHTML = `
+                <div class="text-center py-20">
+                    <i class="fa-solid fa-lock text-6xl text-gray-700 mb-4"></i>
+                    <p class="text-xl text-gray-400 mb-4">Please sign in to access your dashboard</p>
+                    <a href="login.html" class="btn btn-primary">Sign In</a>
+                </div>
+            `;
+            return;
+        }
+
+        const enrolledIds = user.enrolled_courses || [];
+        const enrolledCourses = DataLoader.courses.filter(c => enrolledIds.includes(c.id));
+
+        const tabs = [
+            { id: 'overview', label: 'Overview', icon: 'fa-gauge-high' },
+            { id: 'my-courses', label: 'My Courses', icon: 'fa-book' },
+            { id: 'progress', label: 'Progress', icon: 'fa-chart-simple' },
+            { id: 'profile', label: 'Profile', icon: 'fa-user' },
+        ];
+
+        const stats = [
+            { label: 'Enrolled Courses', value: enrolledCourses.length, icon: 'fa-book', color: 'primary' },
+            { label: 'Hours Learned', value: enrolledCourses.reduce((sum, c) => sum + c.duration_hours, 0), icon: 'fa-clock', color: 'secondary' },
+            { label: 'Completed', value: Math.min(enrolledCourses.length, Math.floor(enrolledCourses.length * 0.6)), icon: 'fa-check-circle', color: 'success' },
+            { label: 'Certificates', value: Math.min(enrolledCourses.length, Math.floor(enrolledCourses.length * 0.3)), icon: 'fa-certificate', color: 'accent' },
+        ];
+
+        root.innerHTML = `
+            <div class="breadcrumb">
+                <a href="index.html">Home</a><span class="separator">/</span>
+                <span>Dashboard</span>
+            </div>
+
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h1 class="text-3xl font-extrabold">Welcome, ${user.name}</h1>
+                    <p class="text-gray-400">${user.role === 'instructor' ? 'Manage your courses and students' : 'Track your learning journey'}</p>
+                </div>
+                <a href="courses.html" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Browse Courses</a>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                ${stats.map(s => `
+                    <div class="card p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: var(--${s.color})20; color: var(--${s.color});">
+                                <i class="fa-solid ${s.icon}"></i>
+                            </div>
+                        </div>
+                        <div class="text-2xl font-extrabold">${s.value}</div>
+                        <div class="text-sm text-gray-500">${s.label}</div>
+                    </div>
+                `).join('')}
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex gap-1 mb-8 border-b border-dark-border">
+                ${tabs.map(t => `
+                    <button onclick="switchTab('${t.id}')" 
+                        class="px-5 py-3 text-sm font-semibold transition-all border-b-2 ${activeTab === t.id ? 'border-primary text-primary-light' : 'border-transparent text-gray-400 hover:text-gray-300'}">
+                        <i class="fa-solid ${t.icon} mr-2"></i>${t.label}
+                    </button>
+                `).join('')}
+            </div>
+
+            <!-- Tab Content -->
+            <div id="tab-content">
+                ${renderTabContent(activeTab, user, enrolledCourses)}
+            </div>
+        `;
+    }
+
+    function renderTabContent(tab, user, enrolledCourses) {
+        switch(tab) {
+            case 'overview':
+                return `
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="card p-6">
+                            <h3 class="font-bold text-lg mb-4">Continue Learning</h3>
+                            ${enrolledCourses.length > 0 ? `
+                                <div class="space-y-4">
+                                    ${enrolledCourses.slice(0, 3).map(c => `
+                                        <a href="lesson.html?course_id=${c.id}&lesson=0" class="flex items-center gap-4 p-3 rounded-xl hover:bg-dark-hover transition-all group">
+                                            <img src="${c.thumbnail}" alt="${c.title}" class="w-16 h-12 rounded-lg object-cover">
+                                            <div class="flex-1 min-w-0">
+                                                <div class="font-semibold text-sm truncate">${c.title}</div>
+                                                <div class="flex items-center gap-2 text-xs text-gray-500 mt-1">
+                                                    <span class="badge badge-primary badge-sm">${c.level}</span>
+                                                    <span>${c.duration_hours}h</span>
+                                                </div>
+                                            </div>
+                                            <i class="fa-solid fa-play-circle text-2xl text-primary-light opacity-0 group-hover:opacity-100 transition-all"></i>
+                                        </a>
+                                    `).join('')}
+                                </div>
+                            ` : `
+                                <div class="text-center py-10 text-gray-500">
+                                    <i class="fa-solid fa-book-open text-4xl mb-3"></i>
+                                    <p class="mb-4">You haven't enrolled in any courses yet</p>
+                                    <a href="courses.html" class="btn btn-primary btn-sm">Explore Courses</a>
+                                </div>
+                            `}
+                        </div>
+
+                        <div class="card p-6">
+                            <h3 class="font-bold text-lg mb-4">Recent Activity</h3>
+                            <div class="space-y-4">
+                                ${[
+                                    { icon: 'fa-user-plus', text: 'Joined LearnHub', time: user.created_at, color: 'primary' },
+                                    ...enrolledCourses.slice(0, 3).map(c => ({ icon: 'fa-book-open', text: `Enrolled in ${c.title}`, time: 'Recent', color: 'success' }))
+                                ].map(a => `
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style="background: var(--${a.color})20; color: var(--${a.color});">
+                                            <i class="fa-solid ${a.icon} text-xs"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-300">${a.text}</p>
+                                            <p class="text-xs text-gray-600">${a.time}</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+            case 'my-courses':
+                if (enrolledCourses.length === 0) {
+                    return `
+                        <div class="text-center py-16">
+                            <i class="fa-solid fa-book-open text-6xl text-gray-700 mb-4"></i>
+                            <p class="text-xl text-gray-400 mb-4">No enrolled courses yet</p>
+                            <a href="courses.html" class="btn btn-primary">Browse Courses</a>
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${enrolledCourses.map(c => `
+                            <div class="card stagger-entry">
+                                <div class="relative">
+                                    <img src="${c.thumbnail}" alt="${c.title}" class="w-full h-40 object-cover">
+                                    <div class="absolute bottom-0 left-0 right-0 h-1 bg-dark-border">
+                                        <div class="h-full bg-gradient-to-r from-primary to-secondary" style="width: 45%"></div>
+                                    </div>
+                                </div>
+                                <div class="p-5">
+                                    <h3 class="font-bold text-sm mb-2 line-clamp-2">${c.title}</h3>
+                                    <div class="flex items-center gap-2 mb-3">
+                                        <span class="badge badge-primary text-[10px]">${c.level}</span>
+                                        <span class="text-xs text-gray-500">${c.duration_hours}h</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-xs text-gray-500 mb-4">
+                                        <span><i class="fa-solid fa-circle-check text-success"></i> 45% complete</span>
+                                    </div>
+                                    <a href="lesson.html?course_id=${c.id}&lesson=0" class="btn btn-primary btn-sm btn-block">
+                                        <i class="fa-solid fa-play"></i> Continue
+                                    </a>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+
+            case 'progress':
+                if (enrolledCourses.length === 0) {
+                    return `<div class="text-center py-16 text-gray-500"><i class="fa-solid fa-chart-simple text-6xl mb-4"></i><p>No progress data yet. Start learning!</p></div>`;
+                }
+                return `
+                    <div class="card p-6">
+                        <h3 class="font-bold text-lg mb-6">Learning Progress</h3>
+                        <div class="space-y-6">
+                            ${enrolledCourses.map(c => `
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="font-semibold text-sm">${c.title}</span>
+                                        <span class="text-sm text-gray-500">45%</span>
+                                    </div>
+                                    <div class="h-2 bg-dark-border rounded-full overflow-hidden">
+                                        <div class="h-full rounded-full bg-gradient-to-r from-primary to-secondary" style="width: 45%"></div>
+                                    </div>
+                                    <div class="flex gap-4 mt-1 text-xs text-gray-600">
+                                        <span>${c.lectures_count} lectures</span>
+                                        <span>${c.duration_hours}h total</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+
+            case 'profile':
+                return `
+                    <div class="max-w-2xl">
+                        <div class="card p-8">
+                            <div class="flex items-center gap-6 mb-8">
+                                <img src="${user.avatar}" alt="${user.name}" class="w-20 h-20 rounded-2xl object-cover">
+                                <div>
+                                    <h3 class="text-xl font-bold">${user.name}</h3>
+                                    <p class="text-gray-400 text-sm capitalize">${user.role}</p>
+                                    <p class="text-gray-500 text-sm">Member since ${user.created_at}</p>
+                                </div>
+                            </div>
+
+                            <form id="profile-form" class="space-y-5">
+                                <div class="form-group">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-input" value="${user.name}">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-input" value="${user.email}" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Bio</label>
+                                    <textarea class="form-textarea" placeholder="Tell us about yourself...">${user.role === 'instructor' ? 'Experienced instructor passionate about teaching.' : 'Lifelong learner on a journey of continuous improvement.'}</textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </form>
+                        </div>
+                    </div>
+                `;
+        }
+    }
+
+    function switchTab(tab) {
+        const url = new URL(window.location);
+        url.searchParams.set('tab', tab);
+        window.location.href = url.toString();
+    }
+
+    loadDashboard();
+    </script>
+</body>
+</html>

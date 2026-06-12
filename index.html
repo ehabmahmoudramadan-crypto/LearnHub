@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Your Gateway to Knowledge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        'primary-dark': '#4f46e5',
+                        'primary-light': '#a5b4fc',
+                        secondary: '#06b6d4',
+                        dark: '#0f172a',
+                        'dark-card': '#1e293b',
+                        'dark-border': '#334155',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                <div class="navbar-brand-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <span>LearnHub</span>
+            </a>
+
+            <div class="navbar-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="courses.html">Courses</a>
+                <a href="forum.html">Community</a>
+                <a href="dashboard.html">Dashboard</a>
+            </div>
+
+            <div class="navbar-actions">
+                <a href="login.html" class="btn btn-primary btn-sm js-login-btn">
+                    <i class="fa-solid fa-right-to-bracket"></i> Sign In
+                </a>
+                <div class="navbar-user js-user-menu" style="display:none;">
+                    <img src="" alt="" class="navbar-user-avatar js-user-avatar">
+                    <span class="navbar-user-name js-user-name"></span>
+                    <div class="user-dropdown js-user-dropdown">
+                        <a href="dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+                        <a href="dashboard.html?tab=my-courses"><i class="fa-solid fa-book"></i> My Courses</a>
+                        <a href="dashboard.html?tab=progress"><i class="fa-solid fa-chart-simple"></i> Progress</a>
+                        <div class="divider"></div>
+                        <a href="#" class="js-logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</a>
+                    </div>
+                </div>
+                <button class="navbar-toggle js-nav-toggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden min-h-[90vh] flex items-center" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-primary rounded-full blur-[128px]"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-secondary rounded-full blur-[128px]"></div>
+        </div>
+
+        <div class="container relative z-10 py-20">
+            <div class="max-w-4xl mx-auto text-center stagger-entry">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-primary/10 text-primary-light border border-primary/20 mb-8">
+                    <i class="fa-solid fa-sparkles"></i>
+                    Trusted by 500,000+ learners worldwide
+                </div>
+
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-tight mb-6">
+                    Unlock Your Potential<br>
+                    <span class="bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent">Learn Without Limits</span>
+                </h1>
+
+                <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10">
+                    Master in-demand skills with expert-led courses in programming, data science, design, 
+                    business, and more. Start learning today and transform your career.
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="courses.html" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-compass"></i> Explore Courses
+                    </a>
+                    <a href="register.html" class="btn btn-secondary btn-lg">
+                        <i class="fa-solid fa-user-plus"></i> Get Started Free
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-8 mt-12 text-sm text-gray-500">
+                    <span><i class="fa-solid fa-check-circle text-success"></i> 500+ Courses</span>
+                    <span><i class="fa-solid fa-check-circle text-success"></i> Expert Instructors</span>
+                    <span><i class="fa-solid fa-check-circle text-success"></i> Lifetime Access</span>
+                    <span><i class="fa-solid fa-check-circle text-success"></i> Certificate on Completion</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="border-y border-dark-border bg-dark-card/50">
+        <div class="container py-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="stagger-entry">
+                    <div class="text-3xl font-extrabold text-primary-light">500+</div>
+                    <div class="text-sm text-gray-500 mt-1">Expert Courses</div>
+                </div>
+                <div class="stagger-entry">
+                    <div class="text-3xl font-extrabold text-primary-light">500K+</div>
+                    <div class="text-sm text-gray-500 mt-1">Students Enrolled</div>
+                </div>
+                <div class="stagger-entry">
+                    <div class="text-3xl font-extrabold text-primary-light">200+</div>
+                    <div class="text-sm text-gray-500 mt-1">Industry Experts</div>
+                </div>
+                <div class="stagger-entry">
+                    <div class="text-3xl font-extrabold text-primary-light">95%</div>
+                    <div class="text-sm text-gray-500 mt-1">Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Courses -->
+    <section class="section" id="featured-courses">
+        <div class="container">
+            <div class="section-header stagger-entry">
+                <div class="section-tag">
+                    <i class="fa-solid fa-star"></i> Top Rated
+                </div>
+                <h2 class="section-title">Featured Courses</h2>
+                <p class="section-subtitle">Hand-picked courses taught by industry experts to accelerate your learning journey</p>
+            </div>
+
+            <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Courses loaded by JS -->
+            </div>
+
+            <div class="text-center mt-10 stagger-entry">
+                <a href="courses.html" class="btn btn-outline btn-lg">
+                    <i class="fa-solid fa-grid-2"></i> Browse All Courses
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section bg-dark-card/30">
+        <div class="container">
+            <div class="section-header stagger-entry">
+                <div class="section-tag">
+                    <i class="fa-solid fa-layer-group"></i> Categories
+                </div>
+                <h2 class="section-title">Explore by Category</h2>
+                <p class="section-subtitle">Find the perfect course from our wide range of categories</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 stagger-entry" id="categories-grid">
+                <!-- Categories loaded by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header stagger-entry">
+                <div class="section-tag">
+                    <i class="fa-solid fa-quote-right"></i> Testimonials
+                </div>
+                <h2 class="section-title">What Our Students Say</h2>
+                <p class="section-subtitle">Hear from thousands of learners who transformed their careers with LearnHub</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 stagger-entry" id="testimonials-grid">
+                <!-- Testimonials loaded by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section relative overflow-hidden" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary rounded-full blur-[128px]"></div>
+        </div>
+        <div class="container relative z-10 text-center">
+            <div class="max-w-2xl mx-auto stagger-entry">
+                <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Ready to Start Learning?</h2>
+                <p class="text-gray-400 text-lg mb-8">Join 500,000+ students and start your learning journey today. No credit card required.</p>
+                <a href="register.html" class="btn btn-primary btn-lg">
+                    <i class="fa-solid fa-rocket"></i> Create Free Account
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <i class="fa-solid fa-graduation-cap text-primary"></i> <span>LearnHub</span>
+                    </div>
+                    <p class="footer-desc">
+                        LearnHub is a modern educational platform dedicated to providing 
+                        high-quality, accessible education to learners worldwide. Our mission 
+                        is to make learning enjoyable, effective, and accessible to everyone.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="courses.html">Browse Courses</a>
+                        <a href="forum.html">Community Forum</a>
+                        <a href="dashboard.html">My Dashboard</a>
+                        <a href="#">Become an Instructor</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <div class="footer-links">
+                        <a href="#">Help Center</a>
+                        <a href="#">FAQs</a>
+                        <a href="#">Contact Us</a>
+                        <a href="#">Report Issue</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Legal</h4>
+                    <div class="footer-links">
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Cookie Policy</a>
+                        <a href="#">Refund Policy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 LearnHub. All rights reserved.</span>
+                <span>Made with <i class="fa-solid fa-heart text-danger"></i> for learners</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/data.js"></script>
+</body>
+</html>

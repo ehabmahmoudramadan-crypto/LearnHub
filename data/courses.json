@@ -1,0 +1,497 @@
+[
+    {
+        "id": 1,
+        "title": "Complete Web Development Bootcamp 2026",
+        "subtitle": "Learn HTML, CSS, JavaScript, React, Node.js & More",
+        "description": "Become a full-stack web developer from scratch. This comprehensive course covers everything from basic HTML to advanced React and Node.js. Build 10+ real-world projects and get hands-on experience with modern frameworks.",
+        "category": "programming",
+        "level": "beginner",
+        "price": 89.99,
+        "discount_price": 29.99,
+        "rating": 4.8,
+        "reviews_count": 12453,
+        "students_count": 84720,
+        "duration_hours": 62,
+        "lectures_count": 485,
+        "instructor_id": 1,
+        "thumbnail": "https://images.unsplash.com/photo-1587620962725-abab7fe55159?q=80&w=800&auto=format&fit=crop",
+        "tags": ["html", "css", "javascript", "react", "node"],
+        "featured": true,
+        "popular": true,
+        "created_at": "2026-01-15",
+        "syllabus": [
+            {"week": 1, "topic": "HTML5 & Semantic Web", "lessons": ["Introduction to Web", "HTML Basics", "Forms & Tables", "Semantic HTML"]},
+            {"week": 2, "topic": "CSS3 & Modern Styling", "lessons": ["CSS Fundamentals", "Flexbox & Grid", "Animations", "Responsive Design"]},
+            {"week": 3, "topic": "JavaScript Fundamentals", "lessons": ["Variables & Types", "Functions & Scope", "DOM Manipulation", "Events"]},
+            {"week": 4, "topic": "Advanced JavaScript", "lessons": ["ES6+ Features", "Async/Await", "APIs & Fetch", "Error Handling"]},
+            {"week": 5, "topic": "React.js", "lessons": ["React Basics", "Components & Props", "State & Hooks", "Routing"]},
+            {"week": 6, "topic": "Node.js & Backend", "lessons": ["Express.js", "REST APIs", "MongoDB", "Deployment"]}
+        ],
+        "what_you_learn": [
+            "Build 10+ complete web applications from scratch",
+            "Master HTML5, CSS3, JavaScript ES6+ and modern frameworks",
+            "Create responsive designs that work on all devices",
+            "Develop full-stack applications with React and Node.js",
+            "Deploy your applications to production servers",
+            "Understand REST APIs and database management"
+        ],
+        "requirements": [
+            "No prior programming experience required",
+            "A computer with internet access",
+            "Eagerness to learn and build projects"
+        ]
+    },
+    {
+        "id": 2,
+        "title": "Data Science & Machine Learning Masterclass",
+        "subtitle": "Python, TensorFlow, SQL, Statistics & AI Fundamentals",
+        "description": "Dive into the world of data science and machine learning. From Python basics to advanced neural networks, this course will transform you into a data professional.",
+        "category": "data-science",
+        "level": "intermediate",
+        "price": 119.99,
+        "discount_price": 39.99,
+        "rating": 4.7,
+        "reviews_count": 8762,
+        "students_count": 54300,
+        "duration_hours": 48,
+        "lectures_count": 320,
+        "instructor_id": 2,
+        "thumbnail": "https://images.unsplash.com/photo-1509228468518-180dd4864904?q=80&w=800&auto=format&fit=crop",
+        "tags": ["python", "machine-learning", "data-science", "ai"],
+        "featured": true,
+        "popular": true,
+        "created_at": "2026-02-01",
+        "syllabus": [
+            {"week": 1, "topic": "Python for Data Science", "lessons": ["Python Basics", "NumPy & Pandas", "Data Visualization", "Jupyter Notebooks"]},
+            {"week": 2, "topic": "Statistics & Probability", "lessons": ["Descriptive Statistics", "Probability Distributions", "Hypothesis Testing", "Bayesian Statistics"]},
+            {"week": 3, "topic": "SQL & Databases", "lessons": ["Relational Databases", "SQL Queries", "Joins & Subqueries", "Database Design"]},
+            {"week": 4, "topic": "Machine Learning Fundamentals", "lessons": ["Supervised Learning", "Regression Models", "Classification", "Model Evaluation"]},
+            {"week": 5, "topic": "Deep Learning & Neural Networks", "lessons": ["Neural Networks", "TensorFlow", "CNNs", "RNNs & LSTMs"]},
+            {"week": 6, "topic": "MLOps & Deployment", "lessons": ["Model Deployment", "Docker", "ML Pipelines", "Project"]}
+        ],
+        "what_you_learn": [
+            "Master Python, Pandas, NumPy, and data visualization libraries",
+            "Build and deploy machine learning models using TensorFlow",
+            "Understand statistical analysis and hypothesis testing",
+            "Work with SQL databases and large datasets",
+            "Create neural networks for image and text data",
+            "Deploy ML models to cloud production environments"
+        ],
+        "requirements": [
+            "Basic programming knowledge recommended",
+            "Familiarity with high school math",
+            "A computer capable of running Python"
+        ]
+    },
+    {
+        "id": 3,
+        "title": "UI/UX Design: From Zero to Hiring-Ready",
+        "subtitle": "Figma, Design Thinking, Prototyping, User Research & Portfolio",
+        "description": "Learn the complete UI/UX design process from user research to high-fidelity prototypes. Build a professional portfolio that lands you your dream job.",
+        "category": "design",
+        "level": "beginner",
+        "price": 74.99,
+        "discount_price": 24.99,
+        "rating": 4.9,
+        "reviews_count": 5641,
+        "students_count": 32100,
+        "duration_hours": 36,
+        "lectures_count": 245,
+        "instructor_id": 3,
+        "thumbnail": "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=800&auto=format&fit=crop",
+        "tags": ["figma", "ui-ux", "design", "prototyping"],
+        "featured": true,
+        "popular": false,
+        "created_at": "2026-03-10",
+        "syllabus": [
+            {"week": 1, "topic": "Design Thinking & User Research", "lessons": ["What is Design Thinking", "User Research Methods", "Personas & Empathy Maps", "Problem Statements"]},
+            {"week": 2, "topic": "Information Architecture", "lessons": ["Sitemaps & User Flows", "Wireframing", "Low-fidelity Prototypes", "Usability Testing"]},
+            {"week": 3, "topic": "Visual Design with Figma", "lessons": ["Figma Fundamentals", "Color Theory & Typography", "Grids & Layouts", "Design Systems"]},
+            {"week": 4, "topic": "High-Fidelity Prototyping", "lessons": ["Interactive Prototypes", "Micro-interactions", "Animations", "Design Handoff"]},
+            {"week": 5, "topic": "Portfolio & Job Prep", "lessons": ["Case Studies", "Portfolio Building", "Design Interviews", "Freelancing Tips"]}
+        ],
+        "what_you_learn": [
+            "Master Figma from basics to advanced prototyping",
+            "Apply design thinking methodology to real projects",
+            "Conduct user research and usability testing",
+            "Create professional design systems and component libraries",
+            "Build a standout portfolio with 4 case studies",
+            "Prepare for design job interviews and freelance work"
+        ],
+        "requirements": [
+            "No design experience required",
+            "A computer with internet access",
+            "Creativity and willingness to learn"
+        ]
+    },
+    {
+        "id": 4,
+        "title": "AWS Cloud Solutions Architect",
+        "subtitle": "AWS Services, Cloud Architecture, Security & DevOps",
+        "description": "Prepare for the AWS Solutions Architect certification. Master cloud infrastructure, security best practices, and scalable architecture design.",
+        "category": "cloud",
+        "level": "advanced",
+        "price": 149.99,
+        "discount_price": 49.99,
+        "rating": 4.6,
+        "reviews_count": 3298,
+        "students_count": 19800,
+        "duration_hours": 44,
+        "lectures_count": 298,
+        "instructor_id": 4,
+        "thumbnail": "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?q=80&w=800&auto=format&fit=crop",
+        "tags": ["aws", "cloud", "devops", "certification"],
+        "featured": false,
+        "popular": true,
+        "created_at": "2025-11-20",
+        "syllabus": [
+            {"week": 1, "topic": "AWS Fundamentals", "lessons": ["Cloud Concepts", "AWS Global Infrastructure", "IAM & Security", "AWS Free Tier"]},
+            {"week": 2, "topic": "Compute & Networking", "lessons": ["EC2 & Auto Scaling", "VPC & Subnets", "Load Balancing", "Route 53"]},
+            {"week": 3, "topic": "Storage & Databases", "lessons": ["S3 & Storage Classes", "RDS & Aurora", "DynamoDB", "ElastiCache"]},
+            {"week": 4, "topic": "Security & Compliance", "lessons": ["Encryption & KMS", "WAF & Shield", "CloudTrail & Config", "Compliance Frameworks"]},
+            {"week": 5, "topic": "DevOps & Deployment", "lessons": ["CI/CD with CodePipeline", "CloudFormation", "Docker & ECS", "Lambda & Serverless"]},
+            {"week": 6, "topic": "Architecture & Exam Prep", "lessons": ["Well-Architected Framework", "High Availability", "Cost Optimization", "Practice Exams"]}
+        ],
+        "what_you_learn": [
+            "Design and deploy scalable AWS architectures",
+            "Implement security best practices and compliance controls",
+            "Automate infrastructure with Infrastructure as Code",
+            "Optimize cloud costs and performance",
+            "Prepare for the AWS Solutions Architect exam",
+            "Deploy serverless applications with Lambda"
+        ],
+        "requirements": [
+            "Basic understanding of IT infrastructure",
+            "Some experience with command line",
+            "AWS Free Tier account (recommended)"
+        ]
+    },
+    {
+        "id": 5,
+        "title": "Digital Marketing & SEO Mastery",
+        "subtitle": "SEO, Social Media, Google Ads, Content Strategy & Analytics",
+        "description": "Become a digital marketing expert. Learn SEO strategies, social media marketing, paid advertising, and data-driven marketing analytics.",
+        "category": "marketing",
+        "level": "beginner",
+        "price": 64.99,
+        "discount_price": 19.99,
+        "rating": 4.5,
+        "reviews_count": 11234,
+        "students_count": 67800,
+        "duration_hours": 28,
+        "lectures_count": 210,
+        "instructor_id": 5,
+        "thumbnail": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop",
+        "tags": ["marketing", "seo", "social-media", "ads"],
+        "featured": false,
+        "popular": true,
+        "created_at": "2026-04-05",
+        "syllabus": [
+            {"week": 1, "topic": "Marketing Fundamentals", "lessons": ["Marketing Strategy", "Brand Building", "Customer Journey", "Market Research"]},
+            {"week": 2, "topic": "SEO & Content Marketing", "lessons": ["On-Page SEO", "Technical SEO", "Link Building", "Content Strategy"]},
+            {"week": 3, "topic": "Social Media Marketing", "lessons": ["Platform Strategy", "Content Creation", "Community Management", "Paid Social"]},
+            {"week": 4, "topic": "Google Ads & PPC", "lessons": ["Search Ads", "Display Network", "Remarketing", "Campaign Optimization"]},
+            {"week": 5, "topic": "Analytics & ROI", "lessons": ["Google Analytics", "Conversion Tracking", "A/B Testing", "Reporting"]}
+        ],
+        "what_you_learn": [
+            "Build a complete digital marketing strategy from scratch",
+            "Master SEO techniques to rank #1 on Google",
+            "Create and optimize Google Ads campaigns",
+            "Grow social media audiences and engagement",
+            "Analyze marketing data to drive decisions",
+            "Generate leads and increase conversion rates"
+        ],
+        "requirements": [
+            "No marketing experience needed",
+            "Basic computer skills",
+            "A business or project to market (recommended)"
+        ]
+    },
+    {
+        "id": 6,
+        "title": "iOS App Development with Swift & SwiftUI",
+        "subtitle": "Swift Programming, iOS SDK, App Store Publishing & Monetization",
+        "description": "Learn to build beautiful iOS applications from scratch. Master SwiftUI, UIKit, Core Data, and publish your apps to the App Store.",
+        "category": "programming",
+        "level": "intermediate",
+        "price": 99.99,
+        "discount_price": 34.99,
+        "rating": 4.7,
+        "reviews_count": 4321,
+        "students_count": 25600,
+        "duration_hours": 40,
+        "lectures_count": 275,
+        "instructor_id": 1,
+        "thumbnail": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=800&auto=format&fit=crop",
+        "tags": ["swift", "ios", "mobile", "swiftui"],
+        "featured": false,
+        "popular": false,
+        "created_at": "2026-02-20",
+        "syllabus": [
+            {"week": 1, "topic": "Swift Fundamentals", "lessons": ["Swift Basics", "Optionals & Types", "Collections", "Functions & Closures"]},
+            {"week": 2, "topic": "SwiftUI Basics", "lessons": ["Views & Modifiers", "State & Binding", "Lists & Navigation", "Forms"]},
+            {"week": 3, "topic": "Data & Networking", "lessons": ["Core Data", "URLSession & APIs", "JSON Parsing", "Combine Framework"]},
+            {"week": 4, "topic": "Advanced iOS Features", "lessons": ["Core Location", "Notifications", "Background Tasks", "ARKit Basics"]},
+            {"week": 5, "topic": "App Store & Monetization", "lessons": ["App Store Connect", "In-App Purchases", "AdMob", "App Review Process"]}
+        ],
+        "what_you_learn": [
+            "Build complete iOS apps with SwiftUI and UIKit",
+            "Implement Core Data for persistent storage",
+            "Integrate REST APIs and network requests",
+            "Publish your app to the App Store",
+            "Monetize apps with in-app purchases and ads",
+            "Use Apple's latest frameworks like ARKit"
+        ],
+        "requirements": [
+            "A Mac computer with Xcode installed",
+            "Basic programming concepts",
+            "No prior iOS experience required"
+        ]
+    },
+    {
+        "id": 7,
+        "title": "Business Strategy & Management",
+        "subtitle": "Leadership, Operations, Finance, Marketing Strategy & Growth",
+        "description": "Develop the strategic thinking and management skills needed to lead organizations effectively in today's dynamic business environment.",
+        "category": "business",
+        "level": "intermediate",
+        "price": 84.99,
+        "discount_price": 29.99,
+        "rating": 4.4,
+        "reviews_count": 6789,
+        "students_count": 41200,
+        "duration_hours": 32,
+        "lectures_count": 198,
+        "instructor_id": 6,
+        "thumbnail": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop",
+        "tags": ["business", "management", "leadership", "strategy"],
+        "featured": false,
+        "popular": false,
+        "created_at": "2025-10-01",
+        "syllabus": [
+            {"week": 1, "topic": "Strategic Thinking", "lessons": ["Porter's Five Forces", "SWOT Analysis", "Competitive Strategy", "Blue Ocean Strategy"]},
+            {"week": 2, "topic": "Leadership & Teams", "lessons": ["Leadership Styles", "Team Dynamics", "Conflict Resolution", "Decision Making"]},
+            {"week": 3, "topic": "Financial Management", "lessons": ["Financial Statements", "Budgeting & Forecasting", "Investment Analysis", "Risk Management"]},
+            {"week": 4, "topic": "Operations & Supply Chain", "lessons": ["Process Optimization", "Lean Management", "Supply Chain Strategy", "Quality Management"]},
+            {"week": 5, "topic": "Growth & Innovation", "lessons": ["Growth Strategies", "Innovation Management", "Change Management", "M&A Strategy"]}
+        ],
+        "what_you_learn": [
+            "Develop strategic thinking and analytical skills",
+            "Lead teams effectively in diverse environments",
+            "Read and analyze financial statements",
+            "Optimize business operations and supply chains",
+            "Create growth strategies for organizations",
+            "Make data-driven business decisions"
+        ],
+        "requirements": [
+            "Some professional work experience recommended",
+            "Interest in business and management",
+            "No specific prerequisites"
+        ]
+    },
+    {
+        "id": 8,
+        "title": "Cybersecurity: Ethical Hacking & Defense",
+        "subtitle": "Network Security, Penetration Testing, Cryptography & Incident Response",
+        "description": "Master cybersecurity fundamentals. Learn ethical hacking techniques, defensive strategies, and prepare for industry certifications.",
+        "category": "cloud",
+        "level": "advanced",
+        "price": 129.99,
+        "discount_price": 44.99,
+        "rating": 4.8,
+        "reviews_count": 5678,
+        "students_count": 28900,
+        "duration_hours": 46,
+        "lectures_count": 310,
+        "instructor_id": 4,
+        "thumbnail": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop",
+        "tags": ["security", "hacking", "network", "certification"],
+        "featured": true,
+        "popular": false,
+        "created_at": "2026-01-01",
+        "syllabus": [
+            {"week": 1, "topic": "Cybersecurity Fundamentals", "lessons": ["Security Principles", "Threat Landscape", "Security Policies", "Compliance & Ethics"]},
+            {"week": 2, "topic": "Network Security", "lessons": ["Network Protocols", "Firewalls & IDS", "VPNs", "Network Segmentation"]},
+            {"week": 3, "topic": "Ethical Hacking", "lessons": ["Reconnaissance", "Vulnerability Scanning", "Exploitation", "Post-Exploitation"]},
+            {"week": 4, "topic": "Web Security", "lessons": ["OWASP Top 10", "SQL Injection", "XSS & CSRF", "Secure Coding"]},
+            {"week": 5, "topic": "Cryptography", "lessons": ["Symmetric Encryption", "Public Key Infrastructure", "Hashing", "Digital Signatures"]},
+            {"week": 6, "topic": "Incident Response", "lessons": ["Incident Response Plan", "Forensics", "Malware Analysis", "Recovery"]}
+        ],
+        "what_you_learn": [
+            "Understand the full cybersecurity threat landscape",
+            "Perform penetration testing and vulnerability assessments",
+            "Implement network security measures and firewalls",
+            "Apply cryptographic techniques for data protection",
+            "Develop incident response and disaster recovery plans",
+            "Prepare for CompTIA Security+, CEH, and CISSP exams"
+        ],
+        "requirements": [
+            "Basic networking knowledge",
+            "Familiarity with operating systems",
+            "A virtual machine environment for labs"
+        ]
+    },
+    {
+        "id": 9,
+        "title": "English for Professionals: Business Communication",
+        "subtitle": "Writing, Speaking, Presentations, Negotiations & Meetings",
+        "description": "Develop professional English communication skills for the global workplace. Master business writing, presentations, and cross-cultural communication.",
+        "category": "languages",
+        "level": "beginner",
+        "price": 49.99,
+        "discount_price": 14.99,
+        "rating": 4.6,
+        "reviews_count": 15432,
+        "students_count": 92300,
+        "duration_hours": 20,
+        "lectures_count": 156,
+        "instructor_id": 7,
+        "thumbnail": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=800&auto=format&fit=crop",
+        "tags": ["english", "communication", "business", "writing"],
+        "featured": false,
+        "popular": true,
+        "created_at": "2026-05-01",
+        "syllabus": [
+            {"week": 1, "topic": "Business Writing", "lessons": ["Email Etiquette", "Report Writing", "Proposals", "Grammar Review"]},
+            {"week": 2, "topic": "Presentations", "lessons": ["Structuring Presentations", "Visual Aids", "Body Language", "Handling Q&A"]},
+            {"week": 3, "topic": "Meetings & Negotiations", "lessons": ["Meeting Facilitation", "Negotiation Tactics", "Persuasive Language", "Cross-Cultural Communication"]},
+            {"week": 4, "topic": "Advanced Speaking", "lessons": ["Small Talk", "Telephone Skills", "Interviews", "Public Speaking"]}
+        ],
+        "what_you_learn": [
+            "Write professional emails, reports, and proposals",
+            "Deliver confident presentations in English",
+            "Lead and participate in business meetings effectively",
+            "Negotiate successfully with international clients",
+            "Improve overall fluency and business vocabulary",
+            "Navigate cross-cultural business situations"
+        ],
+        "requirements": [
+            "Intermediate English level (B1 or higher)",
+            "A desire to improve professional communication"
+        ]
+    },
+    {
+        "id": 10,
+        "title": "Artificial Intelligence: From Theory to Practice",
+        "subtitle": "Neural Networks, NLP, Computer Vision, Reinforcement Learning",
+        "description": "A comprehensive journey through modern AI. Master neural networks, natural language processing, computer vision, and build intelligent agents.",
+        "category": "data-science",
+        "level": "advanced",
+        "price": 159.99,
+        "discount_price": 54.99,
+        "rating": 4.9,
+        "reviews_count": 2345,
+        "students_count": 12400,
+        "duration_hours": 54,
+        "lectures_count": 365,
+        "instructor_id": 2,
+        "thumbnail": "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=800&auto=format&fit=crop",
+        "tags": ["ai", "machine-learning", "deep-learning", "nlp"],
+        "featured": true,
+        "popular": false,
+        "created_at": "2026-04-15",
+        "syllabus": [
+            {"week": 1, "topic": "AI Foundations", "lessons": ["History of AI", "Search Algorithms", "Knowledge Representation", "Probability Review"]},
+            {"week": 2, "topic": "Neural Networks Deep Dive", "lessons": ["Backpropagation", "Optimization", "Regularization", "Advanced Architectures"]},
+            {"week": 3, "topic": "Computer Vision", "lessons": ["CNNs", "Object Detection", "Image Segmentation", "GANs"]},
+            {"week": 4, "topic": "Natural Language Processing", "lessons": ["Text Processing", "Transformers", "BERT & GPT", "Sequence Models"]},
+            {"week": 5, "topic": "Reinforcement Learning", "lessons": ["Markov Decision Processes", "Q-Learning", "Policy Gradients", "Deep RL"]},
+            {"week": 6, "topic": "AI Ethics & Deployment", "lessons": ["AI Ethics", "Bias & Fairness", "MLOps", "Production AI Systems"]}
+        ],
+        "what_you_learn": [
+            "Build and train deep neural networks from scratch",
+            "Implement computer vision systems for object detection",
+            "Create NLP applications using transformers and LLMs",
+            "Develop reinforcement learning agents",
+            "Understand AI ethics and responsible AI development",
+            "Deploy AI models to production environments"
+        ],
+        "requirements": [
+            "Strong programming skills (Python recommended)",
+            "Mathematics background (calculus, linear algebra)",
+            "Previous ML/DL experience recommended"
+        ]
+    },
+    {
+        "id": 11,
+        "title": "Video Editing & Motion Graphics",
+        "subtitle": "Adobe Premiere Pro, After Effects, Color Grading & Visual Effects",
+        "description": "Transform from beginner to professional video editor. Master industry-standard tools and create stunning visual content for any platform.",
+        "category": "design",
+        "level": "beginner",
+        "price": 69.99,
+        "discount_price": 22.99,
+        "rating": 4.5,
+        "reviews_count": 7654,
+        "students_count": 45600,
+        "duration_hours": 30,
+        "lectures_count": 225,
+        "instructor_id": 3,
+        "thumbnail": "https://images.unsplash.com/photo-1536240478700-b869070f9279?q=80&w=800&auto=format&fit=crop",
+        "tags": ["video", "editing", "premiere", "after-effects"],
+        "featured": false,
+        "popular": false,
+        "created_at": "2026-03-25",
+        "syllabus": [
+            {"week": 1, "topic": "Premiere Pro Fundamentals", "lessons": ["Interface & Workflow", "Cutting & Trimming", "Transitions", "Audio Editing"]},
+            {"week": 2, "topic": "Advanced Editing", "lessons": ["Multi-camera Editing", "Color Correction", "Speed Effects", "Titles & Graphics"]},
+            {"week": 3, "topic": "After Effects Basics", "lessons": ["Composition & Layers", "Keyframes & Animation", "Effects & Presets", "Masking & Tracking"]},
+            {"week": 4, "topic": "Motion Graphics", "lessons": ["Text Animation", "Lower Thirds", "Infographics", "Logo Animation"]},
+            {"week": 5, "topic": "Color Grading & Export", "lessons": ["Color Theory", "Lumetri Color", "LUTs", "Export Settings"]}
+        ],
+        "what_you_learn": [
+            "Edit professional videos with Adobe Premiere Pro",
+            "Create motion graphics and visual effects in After Effects",
+            "Master color grading techniques for cinematic looks",
+            "Edit audio and mix soundtracks professionally",
+            "Create engaging content for YouTube, social media, and film",
+            "Build a professional video editing portfolio"
+        ],
+        "requirements": [
+            "A computer with Adobe Creative Cloud (trial ok)",
+            "No prior video editing experience required",
+            "Creativity and attention to detail"
+        ]
+    },
+    {
+        "id": 12,
+        "title": "Personal Finance & Wealth Management",
+        "subtitle": "Budgeting, Investing, Retirement Planning, Real Estate & Tax Strategy",
+        "description": "Take control of your financial future. Learn how to budget, invest wisely, plan for retirement, and build long-term wealth.",
+        "category": "business",
+        "level": "beginner",
+        "price": 54.99,
+        "discount_price": 17.99,
+        "rating": 4.7,
+        "reviews_count": 9876,
+        "students_count": 73400,
+        "duration_hours": 18,
+        "lectures_count": 145,
+        "instructor_id": 6,
+        "thumbnail": "https://images.unsplash.com/photo-1565514020179-026b92b8c3d3?q=80&w=800&auto=format&fit=crop",
+        "tags": ["finance", "investing", "wealth", "retirement"],
+        "featured": false,
+        "popular": true,
+        "created_at": "2025-12-10",
+        "syllabus": [
+            {"week": 1, "topic": "Financial Foundations", "lessons": ["Mindset & Goals", "Net Worth", "Budgeting Systems", "Emergency Fund"]},
+            {"week": 2, "topic": "Debt & Credit", "lessons": ["Good vs Bad Debt", "Debt Payoff Strategies", "Credit Scores", "Student Loans"]},
+            {"week": 3, "topic": "Investing Basics", "lessons": ["Stocks & Bonds", "Index Funds", "Dollar-Cost Averaging", "Risk Management"]},
+            {"week": 4, "topic": "Advanced Investing", "lessons": ["Real Estate", "Tax-Advantaged Accounts", "Portfolio Rebalancing", "Alternative Assets"]},
+            {"week": 5, "topic": "Retirement & Estate Planning", "lessons": ["Retirement Accounts", "Social Security", "Estate Planning", "Financial Independence"]}
+        ],
+        "what_you_learn": [
+            "Create a personalized budget and savings plan",
+            "Eliminate debt using proven strategies",
+            "Build a diversified investment portfolio",
+            "Plan for retirement at any age",
+            "Understand tax strategies to keep more money",
+            "Achieve financial independence and wealth building"
+        ],
+        "requirements": [
+            "No prior finance knowledge needed",
+            "A desire to improve personal finances",
+            "Openness to change financial habits"
+        ]
+    }
+]

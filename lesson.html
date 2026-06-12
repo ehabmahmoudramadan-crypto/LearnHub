@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson - LearnHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1', 'primary-dark': '#4f46e5', 'primary-light': '#a5b4fc',
+                        secondary: '#06b6d4', dark: '#0f172a', 'dark-card': '#1e293b', 'dark-border': '#334155',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                <div class="navbar-brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <span>LearnHub</span>
+            </a>
+            <div class="navbar-links">
+                <a href="index.html">Home</a>
+                <a href="courses.html">Courses</a>
+                <a href="forum.html">Community</a>
+                <a href="dashboard.html">Dashboard</a>
+            </div>
+            <div class="navbar-actions">
+                <a href="login.html" class="btn btn-primary btn-sm js-login-btn"><i class="fa-solid fa-right-to-bracket"></i> Sign In</a>
+                <div class="navbar-user js-user-menu" style="display:none;">
+                    <img src="" alt="" class="navbar-user-avatar js-user-avatar">
+                    <span class="navbar-user-name js-user-name"></span>
+                    <div class="user-dropdown js-user-dropdown">
+                        <a href="dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+                        <a href="#" class="js-logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</a>
+                    </div>
+                </div>
+                <button class="navbar-toggle js-nav-toggle"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="lesson-root" class="container py-8"></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/data.js"></script>
+    <script>
+    async function loadLesson() {
+        await DataLoader.loadAll();
+        const params = new URLSearchParams(window.location.search);
+        const courseId = parseInt(params.get('course_id'));
+        const lessonIndex = parseInt(params.get('lesson')) || 0;
+
+        const course = DataLoader.getCourse(courseId);
+        const root = document.getElementById('lesson-root');
+
+        if (!course) {
+            root.innerHTML = '<div class="text-center py-20"><p class="text-xl text-gray-400">Course not found</p></div>';
+            return;
+        }
+
+        // Flatten all lessons
+        const allLessons = [];
+        course.syllabus.forEach(week => {
+            week.lessons.forEach((lesson, idx) => {
+                allLessons.push({
+                    week: week.week,
+                    topic: week.topic,
+                    title: lesson,
+                    index: allLessons.length
+                });
+            });
+        });
+
+        const currentLesson = allLessons[lessonIndex] || allLessons[0];
+
+        root.innerHTML = `
+            <div class="breadcrumb">
+                <a href="index.html">Home</a><span class="separator">/</span>
+                <a href="courses.html">Courses</a><span class="separator">/</span>
+                <a href="course-details.html?id=${course.id}">${course.title}</a><span class="separator">/</span>
+                <span>${currentLesson.title}</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Video Player -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="card overflow-hidden">
+                        <div class="aspect-video bg-dark-card flex items-center justify-center relative group">
+                            <img src="${course.thumbnail}" alt="${course.title}" class="w-full h-full object-cover opacity-40">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-20 h-20 rounded-full bg-primary/90 flex items-center justify-center cursor-pointer hover:bg-primary transition-all hover:scale-110 shadow-lg">
+                                    <i class="fa-solid fa-play text-3xl text-white ml-1"></i>
+                                </div>
+                            </div>
+                            <div class="absolute top-4 right-4 flex gap-2">
+                                <span class="badge badge-primary"><i class="fa-regular fa-clock"></i> 15:24</span>
+                                <span class="badge badge-accent">Lesson ${lessonIndex + 1}/${allLessons.length}</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h1 class="text-2xl font-bold mb-2">${currentLesson.title}</h1>
+                            <p class="text-gray-400 text-sm">Week ${currentLesson.week}: ${currentLesson.topic}</p>
+                            <div class="flex items-center gap-4 mt-4 text-sm">
+                                <button class="btn btn-secondary btn-sm"><i class="fa-solid fa-download"></i> Resources</button>
+                                <button class="btn btn-secondary btn-sm"><i class="fa-regular fa-bookmark"></i> Bookmark</button>
+                                <button class="btn btn-secondary btn-sm"><i class="fa-regular fa-flag"></i> Report</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lesson Content -->
+                    <div class="card p-6">
+                        <h3 class="text-lg font-bold mb-4">Lesson Notes</h3>
+                        <div class="prose prose-invert max-w-none text-gray-300 text-sm leading-relaxed space-y-4">
+                            <p>Welcome to ${currentLesson.title}! In this lesson, we'll explore the key concepts and practical applications of this topic.</p>
+                            <p>By the end of this lesson, you'll be able to understand and apply the core principles covered. Make sure to follow along with the provided code examples and exercises.</p>
+                            <div class="bg-dark border border-dark-border rounded-xl p-4 my-4">
+                                <code class="text-sm text-primary-light">// Key concepts covered in this lesson<br>function learn() {<br>    return "Practice makes perfect!";<br>}<br>learn();</code>
+                            </div>
+                            <p>Don't forget to complete the practice exercises at the end of each section to reinforce your understanding.</p>
+                        </div>
+                    </div>
+
+                    <!-- Navigation -->
+                    <div class="flex items-center justify-between">
+                        ${lessonIndex > 0 ? `
+                            <a href="lesson.html?course_id=${course.id}&lesson=${lessonIndex - 1}" class="btn btn-secondary">
+                                <i class="fa-solid fa-arrow-left"></i> Previous Lesson
+                            </a>
+                        ` : '<div></div>'}
+                        ${lessonIndex < allLessons.length - 1 ? `
+                            <a href="lesson.html?course_id=${course.id}&lesson=${lessonIndex + 1}" class="btn btn-primary">
+                                Next Lesson <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        ` : `
+                            <a href="dashboard.html" class="btn btn-primary">
+                                Complete Course <i class="fa-solid fa-check"></i>
+                            </a>
+                        `}
+                    </div>
+                </div>
+
+                <!-- Sidebar - Lesson List -->
+                <div class="card p-4 sticky top-24">
+                    <h3 class="font-bold text-sm mb-4 px-2">Course Content (${allLessons.length} lessons)</h3>
+                    <div class="space-y-1 max-h-[60vh] overflow-y-auto">
+                        ${course.syllabus.map(week => `
+                            <div class="mb-3">
+                                <div class="px-2 py-2 text-xs text-primary-light font-semibold">Week ${week.week}: ${week.topic}</div>
+                                ${week.lessons.map((lesson, idx) => {
+                                    const globalIdx = allLessons.indexOf(allLessons.find(l => l.title === lesson && l.week === week.week));
+                                    const isActive = globalIdx === lessonIndex;
+                                    return `
+                                        <a href="lesson.html?course_id=${course.id}&lesson=${globalIdx}" 
+                                           class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all ${isActive ? 'bg-primary/10 text-primary-light border border-primary/20' : 'text-gray-400 hover:bg-dark-hover hover:text-gray-300'}">
+                                            <i class="fa-solid ${isActive ? 'fa-circle-play text-primary-light' : 'fa-circle text-gray-600'} text-[10px]"></i>
+                                            <span class="flex-1 truncate">${lesson}</span>
+                                            ${globalIdx < lessonIndex ? '<i class="fa-solid fa-check-circle text-success text-xs"></i>' : ''}
+                                            <span class="text-[10px] text-gray-600">12:34</span>
+                                        </a>
+                                    `;
+                                }).join('')}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    loadLesson();
+    </script>
+</body>
+</html>
